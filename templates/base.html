@@ -21,26 +21,6 @@
             line-height: 1.5;
         }
 
-        header {
-            height: calc(738px - 40%);
-            display: flex;
-            justify-content: center;
-            padding: 20px
-        }
-
-        header img {
-            height: 100%;
-            width: calc(2048px - 40%);
-            border-left: 3px solid #abb8c3;
-            border-right: 3px solid #abb8c3;
-        }
-
-        main {
-            padding: 20px;
-            height: calc(100vh - calc(738px - 40%));
-            border-left: 10px solid #abb8c3;
-        }
-
         li, h2, h1, p, label{
         color: #abb8c3;
         }
@@ -58,17 +38,9 @@
 
 <body>
 
-    <h1>-Booking System-</h1>
+    {% block content %}
 
-    <header>
-        <img src="{% static 'images/logo.png' %}" alt="Cool logo XD">
-    </header>
-
-    <main>
-        {% block content %}
-
-        {% endblock %}
-    </main>
+    {% endblock %}
 
 </body>
 
