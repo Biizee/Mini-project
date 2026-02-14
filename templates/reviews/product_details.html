@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+    
+    <h2>{{ product }}</h2>
+    <p>{{ product.description }}</p>
+    <p>{{ product.price }}</p>
+
+    <form method="POST" action="{% url 'product-details' product.id %}">
+    {% csrf_token %}
+
+        <label for="product-id">Product id</label>
+        <input type="text" id="product-id" name="product-id">
+        <br>    
+
+        <label for="author">Your nickname</label>
+        <input type="text" id="author" name="author">
+        <br>
+
+        <label for="text">Text</label>
+        <input type="text" id="text" name="text">
+        <br>
+
+        <label for="rating">Rating</label>
+        <input type="text" id="rating" name="rating">
+        <br>
+
+        <button type="submit">Review this product</button>
+
+    </form>
+
+    {% for review in reviews %}
+
+        <h3>Author - {{ review.author }}</h3>
+        <p>Text - {{ review.text }}</p>
+        <p>Rating - {{ review.rating }}</p>
+    
+    {% endfor %}
+
+{% endblock %}
